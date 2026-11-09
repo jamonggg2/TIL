@@ -102,10 +102,12 @@
 ```
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import relationship
-from typing import List
+from typing import List #생략하고 일반 list사용가능
 ```
 
 - 테이블간의 종속관계를 코드로 명시필요
+- 부모모델에서 cascade='옵션' 은 실제DB에 제약을 걸지못하나, 파이썬코드로 제약을 건다
+- 자식모델에서 ForeignKey안에 거는 ondelete, onupdate 등의 옵션은 마이그레이션 라이브러리를 이용하여 실제 DB제약화 할 수 있다
 ```
 # 부모테이블
 class 부모(Base):
@@ -129,6 +131,7 @@ class 자식(Base):
     부모통로이름 : Mapped['부모테이블명'] = relationship(back_populates='자식통로이름')
 ```
 
+- 자식조회후 이에 연결된 부모값은 자식객체.부모통로명 으로 가져올있다
 - 부모조회후 이에 연결된 자식값은 부모객체를 이용하여 가져올 수있다
 ```
         부모데이터 = db.get(부모테이블, pk값)
@@ -136,3 +139,26 @@ class 자식(Base):
 
         #자식데이터들은 객체이므로 .컬럼 으로 내부값을 접근한다
 ```
+
+#### DB접속등 반복작업을 메서드로 분리
+- db를 연 세션을 의존성주입을 통해 다른 메서드에서 사용하게함
+- from fastapi import Depends
+- db세션 메서드 작성
+    ```
+    def get_db():
+        with Session(engine) as db :
+            yield db
+    ```
+- `db : Session = Depends(get_db)` 인자로 받게해서 사용
+
+- 값1개를 조회하는 경우도
+    ```
+    from fastapi import HTTPException
+
+    def get_post_or_404(pk값 : int, db : Session = Depends(get_db)):
+        값 = db.get(테이블클래스, pk값)
+
+        if 값 is None :
+            raise HTTPException(status_code=404, detail='해당데이터가없습니다')
+        return 값
+    ```

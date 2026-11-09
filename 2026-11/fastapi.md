@@ -54,7 +54,14 @@ templates = Jinja2Templates(directory='templates')
 `<p>{{keyname}}</p>` 
 - Jinja2Templates
     - context의 키를 사용하여 html에서 값을 사용할 수있음 
-    - `{% for i in num %}` 와같은 형태로 for문을 돌릴수있음
+    - `{% for i in num %}` 와같은 형태로 for문을 돌릴수있음 / {% else %}
     - `{{ loop.index }}` 로 for문에서 인덱스값을 사용할수있음
+    - 컴포넌트화
+        - {% block title %} 수정가능내용 {% endblock %} / {% extends 'base.html' %}
+        - block 사이에 있는 내용만 다른 html에서 extends 하여 변경할수있게
+    - 진자 문법 특이점있는거 기억하기
+        값의갯수: {{ 데이터.값 | length }}
+        정렬: {% for 값 in 값들 | sort(attribute='기준값', reverse=True) %}
+
 - `<form action="이동할주소">`안의 input을 통해 사용자입력 값을 전달받아 처리하게 할 수있다
 - 전달을 받은 def는 인자로 `<input name="이것"> `input에서 들어오는 값을 인자로 설정해놓아야 받을 수 있다
