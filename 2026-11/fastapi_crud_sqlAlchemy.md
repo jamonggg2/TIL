@@ -140,7 +140,7 @@ class 자식(Base):
         #자식데이터들은 객체이므로 .컬럼 으로 내부값을 접근한다
 ```
 
-#### DB접속등 반복작업을 메서드로 분리
+#### DB접속등 반복작업을 의존성함수로 분리
 - db를 연 세션을 의존성주입을 통해 다른 메서드에서 사용하게함
 - from fastapi import Depends
 - db세션 메서드 작성
@@ -162,3 +162,13 @@ class 자식(Base):
             raise HTTPException(status_code=404, detail='해당데이터가없습니다')
         return 값
     ```
+
+### 분리한 함수를 축약형으로 사용하기
+- 위에서 공통함수와 같은 기능함수들을 분리해놓았는데, 이를 다른 메서드에서 사용할떄 인자로 받아서 사용함
+    예. post : Post = Depends(get_post_or_404)
+- 위와같은 사용이 번거롭기때문에, Annotated 를 사용해 축약형으로 만들어 사용하는것이 fastApi에서 권장됨
+- `from typing import Annotated`
+- 분리한 메서드 아래에 `만들의존성함수명(카멜) = Annotated[리턴값, Depends(함수명)]`
+    예. SessionDep = Annotated[Session, Depends(get_db)]
+    사용예. post : Post = Depends(get_post_or_404) -> post : SessionDep
+- 인수로 사용하는경우, 원래 의존성함수를 기본적으로 사용하는 형태에서-> 기본값이 없는 형태로 변하는 것이므로 다른 인수들과 차례의 수정이 필요할 수 있다
