@@ -27,3 +27,29 @@
 ## alembic/.env 파일수정
 1. config.set_main_option를 설정한 위치에 데이터베이스파일에서 Base, DB_URL import
 2. import 모델
+
+
+## 라우터 옵션속성 설정
+### APIRouter 객체를 생성시
+1. prefix 
+    - 라우터코드의 url을 간략하게 작성할 수있다
+    - 해당 라우터객체를 사용하는 주소들의 맨 앞에 붙을 주소를 설정한다
+2. tags
+    - fastapi가 자동으로 생성해주는 docs 정리를 위한 묶음으로 사용된다
+    - []안에 str로 작성한다
+    ```
+    # 사용 예시
+    router = APIRouter(prefix='/api/auth', tags=['auth'])
+    ```
+
+### 라우터 사용시
+1. response_model
+    - 응답으로 나올 형태를 지정한다
+    - pydantic 클래스를 사용하여 형태를 지정한다
+2. status_code
+    - 정상적인 응답시에 나올 http응답코드를 사전설정해놓는다
+
+    ```
+    # 사용 예시
+    @router.post('/signup', response_model=UserOut, status_code=201)
+    ```
