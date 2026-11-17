@@ -71,3 +71,36 @@
     # 사용 예시
     @router.post('/signup', response_model=UserOut, status_code=201)
     ```
+
+## 보안 키(문자열) 분리저장
+1. /.env 파일 생성
+2. 토큰생성키, DB_URL 등 노출을 막아야하는 문자열값을 파일에 저장
+    ```
+    SECRET_KEY= : uv run python -c "import secrets; print(secrets.token_hex(32))"로 만든 시크릿키값
+    DB_URL=postgresql+psycopg://sd4:sd4@localhost:5432/insta_api
+    ```
+3. /.env.example 파일을 생성하여 .env파일에 있는 변수들에 대해 설명문서작성(이는 git관리됩니다)
+    ```
+    SECRET_KEY=<secrets.token_hex 실행결과>
+    DB_URL=<데이터베이스주소>
+    ```
+4. 불러올수 있도록 세팅
+    1. config.py 파일 루트경로에 생성 
+    2.  cinfig.py파일 작성
+        ```
+        from pydantic_settings import BaseSettings, SettingsConfigDict
+        # fastapi 설치시 같이설치된 도구들
+
+        class Settings(BaseSettings):
+            model_config = SettingsConfigDict(env_file='.env')
+
+            DB_URL: str
+            SECRET_KEY: str
+
+            settings = Settings() # type: ignore
+        ```
+5. 필요할때 import하여 사용
+    ```
+    from config import settings
+    SECRET_KEY = settings.SECRET_KEY
+    ```
