@@ -98,19 +98,19 @@ for i, menu in enumerate(menus):
 ## 컴프리헨션
 - comprehension
 - for 반복문으로 리스트를 생성하는 코드를 축약하여 작성하는 문법
-- 기본형 : [수식 for 변수 in 반복대상]
+- 기본형 : `[수식 for 변수 in 반복대상]`
     - 리스트의 모든 요소를 꺼내서 조작을 거친후 새 리스트로 만들때 사용한다
-    - 예. double = [ n*2 for n in numbers ] : numbers리스트의 값들에 모두 2를 곱한 새 리스트 double만들기
-    - 예. upper = [ n.upper() for n in names ] : names리스트의 값들을 모두 대문자로 바꾼 새리스트 upper만들기
-- 조건문형 : [수식 for 변수 in 반복대상 if 조건]
+    - 예. `double = [ n*2 for n in numbers ]` : numbers리스트의 값들에 모두 2를 곱한 새 리스트 double만들기
+    - 예. `upper = [ n.upper() for n in names ]` : names리스트의 값들을 모두 대문자로 바꾼 새리스트 upper만들기
+- 조건문형 : `[수식 for 변수 in 반복대상 if 조건]`
     - 리스트에서 특정조건을 만족하는 요소들만 골라서, 조작을 거친후 새 리스트로 만든다
-    - 예. double_two = [ n*2 for n in numbers if n%2==0 ] : numbers리스트에서 짝수값들만 2를 곱해 새리스트 만들기
-    - 예. len_two = [ len(w) for w in words if len(w) >= 2 ] : words리스트에서 길이가2이상인 단어만 골라서 길이값 새리스트 만들기
+    - 예. `double_two = [ n*2 for n in numbers if n%2==0 ]` : numbers리스트에서 짝수값들만 2를 곱해 새리스트 만들기
+    - 예. `len_two = [ len(w) for w in words if len(w) >= 2 ]` : words리스트에서 길이가2이상인 단어만 골라서 길이값 새리스트 만들기
 
 ### 딕셔너리 컴프리핸션
 - 컴프리핸션과 비슷하지만 키:값 쌍을 묶어서 딕셔너리를 생성한다
-- 기본형 : {키_표현식: 값_표현식 for 변수 in 반복대상}
-    - 예. words_len = { words : len(words) for w in words } : words리스트에서 키는 단어, 값은 단어길이를 짝지은 딕셔너리 생성
-    - 예. num_dnum = { x : x*x for x in range(1,6) } : 1~5까지의 숫자들애서 키는 숫자, 값은 숫자의제곱으로 짝지은 딕셔너리 생성
-- 조건문형 : {키_표현식: 값_표현식 for 변수 in 반복대상 if 조건}
-- 딕셔너리의 키와 값을 서로 뒤집을때 사용예시 : swp_agename = { age : name for name, age in names.items()}
+- 기본형 : `{키_표현식: 값_표현식 for 변수 in 반복대상}`
+    - 예. `words_len = { words : len(words) for w in words }` : words리스트에서 키는 단어, 값은 단어길이를 짝지은 딕셔너리 생성
+    - 예. `num_dnum = { x : x*x for x in range(1,6) }` : 1~5까지의 숫자들애서 키는 숫자, 값은 숫자의제곱으로 짝지은 딕셔너리 생성
+- 조건문형 : `{키_표현식: 값_표현식 for 변수 in 반복대상 if 조건}`
+- 딕셔너리의 키와 값을 서로 뒤집을때 사용예시 : `swp_agename = { age : name for name, age in names.items()}`
