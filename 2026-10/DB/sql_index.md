@@ -13,8 +13,8 @@
 - 인덱스를 사용하는 것이 조회속도에 차이가 발생하지 않는 쿼리에 대해서는 DB는 필터를사용하여 일반적인 방법으로 찾을것
 
 ## 사용법
-생성 
-`CREATE INDEX 인덱스명 ON (컬럼명)` : `CREATE INDEX views_title_id_idx ON views (title_id);`
+- 생성 
+    - `CREATE INDEX 인덱스명 ON (컬럼명)` : `CREATE INDEX views_title_id_idx ON views (title_id);`
 
-삭제
-`DROP INDEX 인덱스명`:`DROP INDEX views_title_id_idx`
+- 삭제
+    - `DROP INDEX 인덱스명`:`DROP INDEX views_title_id_idx`

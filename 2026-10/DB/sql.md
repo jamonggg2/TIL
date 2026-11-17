@@ -47,24 +47,24 @@ FROM titles WHERE show_id IN ('s1', 's2');
 - BETWEEN 이값이랑 AND 이값사이에, NOT BETWEEN
 - IS NULL, IS NOT NULL
 - COALESCE(NULL대신, 기본값, 설정하기)
-    `SELECT COALESCE(col1, 'non' ) FROM tb1;`
-        ->col1의 값이 NULL인 경우에는 'non'을 조회한다  
-    `SELECT COALESCE(co1, co2, 'non') FROM tb1;`
-        ->col의 값이 NULL인 경우에는 col2값을, 그값도 NULL인 경우에는 'non'을 조회한다
+    - `SELECT COALESCE(col1, 'non' ) FROM tb1;`
+    -     ->col1의 값이 NULL인 경우에는 'non'을 조회한다  
+    - `SELECT COALESCE(co1, co2, 'non') FROM tb1;`
+    -     ->col의 값이 NULL인 경우에는 col2값을, 그값도 NULL인 경우에는 'non'을 조회한다
 - DISTINCT 중복제거된
-    `SELECT DISTINCT col1 FROM tb1;`
-        ->col1의 값이 중복제외하고 조회된다
+    - `SELECT DISTINCT col1 FROM tb1;`
+    -     ->col1의 값이 중복제외하고 조회된다
 - ORDER BY, ORDER BY DESC 오름내림차순으로
 - LIKE 패턴검색
-    `SELECT col1 FROM tb1 WHERE col1 LIKE '%test%';`
-        ->col1의값에서 어느위치든 'test'가 포함되어있는 경우 조회한다
-    `SELECT col1 FROM tb1 WHERE col1 LIKE '_test';`
-        ->col1의값에서 '문자하나와test' 인 경우 조회한다
-    `SELECT col1 FROM tb1 WHERE col1 ILIKE 'test';`
-        ->col1의 값에서 대소문자 구분없이 'test'인 경우 조회한다
+    - `SELECT col1 FROM tb1 WHERE col1 LIKE '%test%';`
+    -     ->col1의값에서 어느위치든 'test'가 포함되어있는 경우 조회한다
+    - `SELECT col1 FROM tb1 WHERE col1 LIKE '_test';`
+    -     ->col1의값에서 '문자하나와test' 인 경우 조회한다
+    - `SELECT col1 FROM tb1 WHERE col1 ILIKE 'test';`
+    -     ->col1의 값에서 대소문자 구분없이 'test'인 경우 조회한다
 - GROUP BY 값이 같은것을 묶는다
-    `SELECT col1, COUNT(*) FROM tb1 GROUP BY col1;`
-        ->col1값이 같은 경우끼리 묶이고, 각 묶음마다 몇개씩 묶였는지 출력한다
+    - `SELECT col1, COUNT(*) FROM tb1 GROUP BY col1;`
+    -    ->col1값이 같은 경우끼리 묶이고, 각 묶음마다 몇개씩 묶였는지 출력한다
 
 
 ## 테이블 조작
@@ -118,7 +118,7 @@ FROM titles WHERE show_id IN ('s1', 's2');
     ```
 
 - ON CONFLICT : 데이터 insert시 pk나 유니크 조건 충돌등이 발생하면, 에러를 내는 대신 업데이트(upsert)하거나 무시하도록 한다
-    `ON CONFLICT (name) DO NOTHING`
+    - `ON CONFLICT (name) DO NOTHING`
 
 ## 조회심화
 ### 집계함수

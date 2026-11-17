@@ -24,6 +24,24 @@
     - 라우터폴더의 라우터파일들 import
     - `app.include_router(라우터파일명1.router)` 작성
 
+
+## 의존성주입
+- Dependency Injection
+- 코드중복제거
+- 자동실행 및 주입 : Depends(함수명) 형태로 지정하여 FastApi가 라우터 함수 실행전 의존성 함수 선실행후 결과를 파라미터로 넣어줌
+- 자원정리 : yield 사용하여 요청끝난 db세션 닫거나, 파일후처리등을 자동실행시킬 수 있음
+
+### Annotated
+- 의존성주입과, 메타데이터등을 깔끔하게 재사용하기위한 표준 권장 방식
+
+| 구분 | 기존 방식 | Annotated 방식 |
+| :--- | :--- | :--- |
+| 작동 방식 | 파라미터 기본값 자리에 `Depends` 사용 | 의존성 타입을 미리 선설정 후 파라미터 선언 단순화 |
+| 코드 예시 | `def read(db: Session = Depends(get_db)): pass` | `SessionDep = Annotated[Session, Depends(get_db)]`<br>`def read(db: SessionDep): pass` |
+| 주요 장점 | - | • 유지보수 용이함<br>• 표준 파이썬 지향<br>• 검증 규칙과 결합 용이 |
+
+
+
 ## alembic/.env 파일수정
 1. config.set_main_option를 설정한 위치에 데이터베이스파일에서 Base, DB_URL import
 2. import 모델

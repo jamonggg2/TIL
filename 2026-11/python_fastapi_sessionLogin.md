@@ -29,8 +29,8 @@
 
 ## 회원가입 steps
 1. 이미 존재하는 유저명인지 검증
-`exists = db.scalar(select(유저모델).where(유저모델.유저명 == 입력받은값))`
-만약 위의 값이 존재하는경우, 이미 존재하는 유저로 판단하여 처리
+    - `exists = db.scalar(select(유저모델).where(유저모델.유저명 == 입력받은값))`
+    - 만약 위의 값이 존재하는경우, 이미 존재하는 유저로 판단하여 처리
 2. 비밀번호 해싱
 3. db에 유저명, 해싱된 비밀번호 저장
 
@@ -41,7 +41,7 @@
 - 비밀번호 검증 
     1. 입력된 아이디에 해당하는 유저객체를 db에서 찾음 
     2. 유저가 존재하는 경우, 비밀번호 검증
-    `password_hash.verify(입력받은비밀번호, 유저객체.password_hash)`
+        - `password_hash.verify(입력받은비밀번호, 유저객체.password_hash)`
     3. 검증값은 bool으로 리턴됨 
 
 ## 로그인 steps
@@ -59,8 +59,8 @@
     1. RedirectResponse를 가진 response변수 생성
     2. 쿠키 저장 `response.set_cookie('session_id', session_id, httponly=True, samesite='lax')`
         - set_cookie 옵션 : 
-            httponly : js로 접근불가하며 http로만 접근
-            samesite : 다른사이트 쿠키전송 허용정도옵션 (lax - 일반적인정도로 get요청에만허용, strict - 절대차단, none - 크로스사이트에 모두 쿠키전송허용 secure=True 필수)
+            - httponly : js로 접근불가하며 http로만 접근
+            - samesite : 다른사이트 쿠키전송 허용정도옵션 (lax - 일반적인정도로 get요청에만허용, strict - 절대차단, none - 크로스사이트에 모두 쿠키전송허용 secure=True 필수)
     3. response를 리턴
 
 

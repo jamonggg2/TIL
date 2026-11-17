@@ -28,7 +28,7 @@
 - 클래스를 사용하는 방법
     1. 라우터의 response_model 에 사용
         - 해당 라우터의 리턴값이 될 데이터 형태를 지정한다
-        `@router.get('',response_model=list[PostOut])`
+        - `@router.get('',response_model=list[PostOut])`
     2. 인수로 사용
         - 해당 메서드의 인수 타입으로 작성하여 받게될 데이터 형태를 지정한다
-        `def post_create(data: PostCreate, db: SessionDep):pass`
+        - `def post_create(data: PostCreate, db: SessionDep):pass`

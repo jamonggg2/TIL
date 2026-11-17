@@ -73,7 +73,7 @@ class 클래스이름:
 - `@abstractmethod`
 - 추상클래스의 추상메서드는 부모에서 선언만해놓고, 자식들의경우 무조건 추상메서드의 구현을 해야함
 - import와 부모클래스에 부모로 ABC 필요
-from abc import ABC, abstractmethod
+- `from abc import ABC, abstractmethod`
 ```
 class 부모(ABC):
     @abstractmethod

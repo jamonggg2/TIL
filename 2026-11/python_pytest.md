@@ -23,13 +23,13 @@
 - `pytest test_파일1.py` 특정테스트파일만 실행가능
 
 ### claude 를 이용한 테스트 생성 예시
-❯ tests/test_photos.py 파일만들어서 테스트 만들어줘
+- ❯ tests/test_photos.py 파일만들어서 테스트 만들어줘
   1. 사진을 올리면(POST /api/uploads) 201이고, image_url이 /media/로 시작한다
   2. 사진이 아닌 파일을 올리면 400
   3. 토큰 없이 올리면 401
   4. 올려서 받은 image_url로 글을 쓰면 201이고, 그 글의 image_url이 같은 주소다
-     테스트로만든 데이터는 테스트끝나고 삭제되도록 작성
-     @tests/test_comments_likes.py 참고할것
+     - 테스트로만든 데이터는 테스트끝나고 삭제되도록 작성
+     - @tests/test_comments_likes.py 참고할것
 
 
 # TDD

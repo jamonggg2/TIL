@@ -18,7 +18,7 @@
 ## HTTP 상태코드 (fastapi에만 해당하는거아님)
 - 3으로 시작하는경우 리디렉션 메세지
 - 303 : 다른 URI로 이동(리디렉션)하여 GET 요청을 수행해야 함을 나타내는 응답
-    303 원래 보냈던 요청 메소드(예: POST, PUT 등)와 상관없이 무조건 GET 메소드로 변경되어 새로운 페이지를 요청
+    - 303 원래 보냈던 요청 메소드(예: POST, PUT 등)와 상관없이 무조건 GET 메소드로 변경되어 새로운 페이지를 요청
 - 307 : Temporary Redirect 원래 보낸 메소드(POST, PUT 등)와 데이터(Body)를 그대로 유지한 채 리다이렉트 주소로 재요청
 
 ## ORM : Object Relational Mapping
@@ -165,10 +165,10 @@ class 자식(Base):
 
 ### 분리한 함수를 축약형으로 사용하기
 - 위에서 공통함수와 같은 기능함수들을 분리해놓았는데, 이를 다른 메서드에서 사용할떄 인자로 받아서 사용함
-    예. post : Post = Depends(get_post_or_404)
+    - 예. post : Post = Depends(get_post_or_404)
 - 위와같은 사용이 번거롭기때문에, Annotated 를 사용해 축약형으로 만들어 사용하는것이 fastApi에서 권장됨
 - `from typing import Annotated`
 - 분리한 메서드 아래에 `만들의존성함수명(카멜) = Annotated[리턴값, Depends(함수명)]`
-    예. SessionDep = Annotated[Session, Depends(get_db)]
-    사용예. post : Post = Depends(get_post_or_404) -> post : SessionDep
+    - 예. SessionDep = Annotated[Session, Depends(get_db)]
+    - 사용예. post : Post = Depends(get_post_or_404) -> post : SessionDep
 - 인수로 사용하는경우, 원래 의존성함수를 기본적으로 사용하는 형태에서-> 기본값이 없는 형태로 변하는 것이므로 다른 인수들과 차례의 수정이 필요할 수 있다
